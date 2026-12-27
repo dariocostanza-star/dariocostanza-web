@@ -97,7 +97,7 @@ form.addEventListener('submit', function (ev) {
   btn.disabled = true; btn.textContent = 'ABRIENDO MERCADO PAGO…';
   var d = datos(); d.action = 'mp_crear';
   llamar(d).then(function (j) {
-    if (j.ok && /^https:\/\/(www\.)?mercadopago\.com/.test(j.url)) { location.href = j.url; return; }
+    if (j.ok && /^https:\/\/(www\.|sandbox\.)?mercadopago\.com/.test(j.url)) { location.href = j.url; return; }
     throw new Error(j.error);
   }).catch(function () {
     err.textContent = 'No pudimos abrir el pago. Probá de nuevo en unos minutos.';
