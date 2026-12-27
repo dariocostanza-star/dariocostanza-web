@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar ebook Ricamente Odontólogo | Darío Costanza</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--negro:#0B0B0B;--oro:#F2AF0D;--gris:#9a9a9a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--negro);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--oro)}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 60px;display:grid;gap:40px;grid-template-columns:1fr}
+  @media(min-width:860px){.wrap{grid-template-columns:340px 1fr;align-items:start;padding-top:56px}}
+  .volver{display:inline-block;margin:20px 20px 0;color:var(--gris);text-decoration:none;font-size:14px}
+  .tapa img{width:100%;max-width:340px;display:block;margin:0 auto}
+  h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:.01em}
+  .sub{color:#cfcfcf;margin:0 0 20px;line-height:1.5}
+  .precio{display:flex;gap:18px;align-items:baseline;margin:0 0 24px;flex-wrap:wrap}
+  .precio del{color:var(--gris)}
+  .precio strong{font-size:34px;color:var(--oro)}
+  .precio span{font-size:12px;letter-spacing:.12em;color:var(--gris)}
+  form{display:grid;gap:14px}
+  label{font-size:12px;letter-spacing:.12em;color:#cfcfcf;display:grid;gap:6px}
+  input{background:#161616;border:1px solid #2c2c2c;color:#fff;padding:14px;font-size:16px;border-radius:2px}
+  input:focus{outline:2px solid var(--oro);border-color:transparent}
+  .pagos{display:grid;gap:12px;margin-top:10px}
+  .btn{background:var(--oro);color:var(--negro);border:0;font-weight:800;font-size:15px;letter-spacing:.08em;padding:18px;cursor:pointer;border-radius:2px;width:100%}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .nota{font-size:13px;color:var(--gris);line-height:1.5;margin:6px 0 0}
+  .error{color:#ff8a80;font-size:14px;min-height:1em;margin:0}
+  .ok{background:#13210f;border:1px solid #2e5a22;padding:18px;line-height:1.5}
+  footer{color:var(--gris);font-size:12px;text-align:center;padding:0 20px 30px}
+</style>
+</head>
+<body>
+<a class="volver" href="./#ebook">← Volver a la web</a>
+<main class="wrap">
+  <div class="tapa"><img src="media/tapa-ebook.png" alt="Tapa del ebook Ricamente Odontólogo"></div>
+  <section>
+    <h1>RICAMENTE ODONTÓLOGO</h1>
+    <p class="sub">Ebook completo + guía con más de 40 ejercicios prácticos. Te llegan los dos archivos por mail apenas se aprueba el pago.</p>
+    <div class="precio">
+      <div><span>VALOR REAL</span><br><del>$47.000</del></div>
+      <div><span>PROMOCIÓN PRE LANZAMIENTO</span><br><strong>$27.000</strong></div>
+      <div><span>DESDE EL EXTERIOR</span><br><strong>USD 19</strong></div>
+    </div>
+
+    <div id="exito" class="ok" hidden></div>
+
+    <form id="form" novalidate>
+      <label>NOMBRE COMPLETO<input name="nombre" autocomplete="name" required maxlength="100"></label>
+      <label>CELULAR (CON CÓDIGO DE ÁREA)<input name="celular" type="tel" autocomplete="tel" required maxlength="40"></label>
+      <label>EMAIL (ACÁ TE LLEGA EL EBOOK)<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+      <label>PAÍS<input name="pais" autocomplete="country-name" required maxlength="60" list="paises" value="Argentina"></label>
+      <datalist id="paises"><option>Argentina</option><option>Uruguay</option><option>Chile</option><option>Paraguay</option><option>Bolivia</option><option>Perú</option><option>Ecuador</option><option>Colombia</option><option>Venezuela</option><option>México</option><option>España</option><option>Estados Unidos</option></datalist>
+      <p class="error" id="error"></p>
+      <div class="pagos">
+        <button class="btn" type="submit" id="btn-mp">PAGAR $27.000 CON MERCADO PAGO</button>
+        <div id="paypal"></div>
+      </div>
+      <p class="nota">El pago se hace en Mercado Pago o PayPal; tus datos de tarjeta nunca pasan por esta página. Si en unos minutos no ves el mail, revisá la carpeta de spam o escribime a <a href="mailto:dario.costanza@gmail.com">dario.costanza@gmail.com</a>.</p>
+    </form>
+  </section>
+</main>
+<footer>Od. Darío Daniel Costanza · M.P. 9231 · CODA Odontología</footer>
+
+<script>
+// ---- Configuración: se completa cuando el sistema está activado ----
+var SCRIPT_URL = '';        // dirección del sistema de ventas (Apps Script)
+var PAYPAL_CLIENT_ID = '';  // ID público de la app de PayPal
+var LINK_MP_RESPALDO = 'https://mpago.li/2WsmTfT';
+
+var form = document.getElementById('form'), err = document.getElementById('error'), btn = document.getElementById('btn-mp');
+if (/error=pago/.test(location.search)) err.textContent = 'El pago no se completó. Podés intentarlo de nuevo.';
+
+function datos() {
+  var f = new FormData(form), d = {};
+  f.forEach(function (v, k) { d[k] = String(v).trim(); });
+  return d;
+}
+function valido() {
+  var d = datos();
+  if (!d.nombre || !d.celular || !d.pais) { err.textContent = 'Completá todos los datos.'; return false; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { err.textContent = 'Revisá el email: ahí te llega el ebook.'; return false; }
+  err.textContent = ''; return true;
+}
+function llamar(cuerpo) {
+  return fetch(SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(cuerpo)})
+    .then(function (r) { return r.json(); });
+}
+
+form.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  if (!SCRIPT_URL) { location.href = LINK_MP_RESPALDO; return; }
+  if (!valido()) return;
+  btn.disabled = true; btn.textContent = 'ABRIENDO MERCADO PAGO…';
+  var d = datos(); d.action = 'mp_crear';
+  llamar(d).then(function (j) {
+    if (j.ok && /^https:\/\/(www\.)?mercadopago\.com/.test(j.url)) { location.href = j.url; return; }
+    throw new Error(j.error);
+  }).catch(function () {
+    err.textContent = 'No pudimos abrir el pago. Probá de nuevo en unos minutos.';
+    btn.disabled = false; btn.textContent = 'PAGAR $27.000 CON MERCADO PAGO';
+  });
+});
+
+if (SCRIPT_URL && PAYPAL_CLIENT_ID) {
+  var s = document.createElement('script');
+  s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(PAYPAL_CLIENT_ID) + '&currency=USD&intent=capture&disable-funding=credit';
+  s.onload = function () {
+    var ref = null;
+    paypal.Buttons({
+      style: {color: 'gold', shape: 'rect', label: 'pay', height: 50},
+      onClick: function (data, actions) { return valido() ? actions.resolve() : actions.reject(); },
+      createOrder: function () {
+        var d = datos(); d.action = 'pp_crear';
+        return llamar(d).then(function (j) { if (!j.ok) throw new Error(j.error); ref = j.ref; return j.orderID; });
+      },
+      onApprove: function (data) {
+        return llamar({action: 'pp_capturar', orderID: data.orderID, ref: ref}).then(function (j) {
+          if (j.ok && j.estado === 'aprobado') { location.href = 'gracias.html?medio=paypal'; return; }
+          err.textContent = 'Tu pago quedó en revisión en PayPal. Cuando se apruebe te llega el ebook por mail.';
+        });
+      },
+      onError: function () { err.textContent = 'PayPal no pudo completar el pago. Probá de nuevo.'; }
+    }).render('#paypal');
+  };
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>

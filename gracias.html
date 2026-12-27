@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Gracias por tu compra! | Darío Costanza</title>
+<meta name="robots" content="noindex">
+<style>
+  body{margin:0;background:#0B0B0B;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:grid;min-height:100vh;place-items:center}
+  .caja{max-width:560px;padding:40px 24px;text-align:center}
+  img{width:180px;margin-bottom:24px}
+  h1{font-size:32px;margin:0 0 12px;font-weight:800}
+  p{color:#cfcfcf;line-height:1.6;margin:0 0 14px}
+  a{color:#F2AF0D}
+  .btn{display:inline-block;margin-top:14px;background:#F2AF0D;color:#0B0B0B;text-decoration:none;font-weight:800;letter-spacing:.08em;padding:16px 26px}
+</style>
+</head>
+<body>
+<div class="caja">
+  <img src="media/tapa-ebook.png" alt="Tapa del ebook Ricamente Odontólogo">
+  <h1 id="titulo">¡Gracias por tu compra!</h1>
+  <p id="mensaje">Estamos confirmando tu pago…</p>
+  <p>Si no ves el mail en unos minutos, revisá spam o escribime a <a href="mailto:dario.costanza@gmail.com">dario.costanza@gmail.com</a>.</p>
+  <a class="btn" href="./">VOLVER A LA WEB</a>
+</div>
+<script>
+var SCRIPT_URL = ''; // misma dirección que en comprar.html
+var q = new URLSearchParams(location.search), msg = document.getElementById('mensaje');
+var OK = 'Listo: te enviamos el ebook y la guía de actividades al email que pusiste.';
+var PEND = 'Tu pago está en proceso. Apenas Mercado Pago lo apruebe, te llegan el ebook y la guía por mail.';
+if (q.get('medio') === 'paypal') { msg.textContent = OK; }
+else {
+  var pid = q.get('payment_id') || q.get('collection_id');
+  var st = q.get('status') || q.get('collection_status');
+  if (st && st !== 'approved') msg.textContent = PEND;
+  else if (SCRIPT_URL && /^\d+$/.test(pid || '')) {
+    fetch(SCRIPT_URL + '?action=mp_check&payment_id=' + pid).then(function (r) { return r.json(); })
+      .then(function (j) { msg.textContent = (j.ok && j.estado === 'aprobado') ? OK : PEND; })
+      .catch(function () { msg.textContent = PEND; });
+  } else msg.textContent = OK;
+}
+</script>
+</body>
+</html>
