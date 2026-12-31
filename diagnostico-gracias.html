@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Felicitaciones! Tu consulta diagnóstica | Darío Costanza</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap">
+<style>
+  body{margin:0;background:#0B0B0B;color:#fff;font-family:Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:grid;min-height:100vh;place-items:center}
+  .caja{max-width:580px;padding:40px 24px;text-align:center}
+  .kick{color:#F2AF0D;font-weight:800;letter-spacing:.14em;font-size:13px;margin:0 0 14px}
+  h1{font-size:clamp(30px,6vw,42px);margin:0 0 14px;font-weight:800;line-height:1.1}
+  p{color:#cfcfcf;line-height:1.6;margin:0 0 14px;font-size:17px}
+  a{color:#F2AF0D}
+  .btn{display:inline-block;margin:14px 0 18px;background:#F2AF0D;color:#0B0B0B;text-decoration:none;font-weight:800;font-size:16px;padding:18px 28px}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  small{display:block;color:#9a9a9a;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="caja">
+  <p class="kick">CONSULTA DIAGNÓSTICA · MÉTODO DC</p>
+  <h1 id="titulo">¡Felicitaciones! Ya tenés tu lugar.</h1>
+  <p id="mensaje">Tu pago fue aprobado. Ahora elegí el día y horario de tu consulta diagnóstica.</p>
+  <a class="btn" href="https://calendar.app.google/QhhJYFe1vbXv7s269" target="_blank" rel="noopener">Agendar mi consulta →</a>
+  <small>También te mandamos un mail de bienvenida con este mismo link. Si no lo ves en unos minutos, revisá spam o escribime a <a href="mailto:dario.costanza@gmail.com">dario.costanza@gmail.com</a>.</small>
+</div>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const st = q.get('status') || q.get('collection_status');
+  if (st && st !== 'approved') {
+    document.getElementById('titulo').textContent = 'Tu pago está en proceso';
+    document.getElementById('mensaje').textContent = 'Apenas Mercado Pago lo apruebe te llega el mail de bienvenida. Mientras tanto ya podés elegir el día y horario.';
+  }
+}
+</script>
+</body>
+</html>

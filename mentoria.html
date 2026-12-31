@@ -108,6 +108,14 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
 .inc li small{display:block;color:var(--o);font-weight:800;letter-spacing:.12em;font-size:11px;margin-bottom:8px}
 .total{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--o);padding:18px 22px}
 .total b{font-size:clamp(22px,2.6vw,30px);color:#fff}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;text-align:left;margin:8px 0 6px}
+.campos label{display:grid;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#cfcfcf}
+.campos .ancho{grid-column:1/-1}
+.campos input{font:inherit;font-size:16px;font-weight:400;letter-spacing:0;color:#fff;background:#141414;border:1px solid #444;padding:13px 14px;min-height:48px}
+.campos input:focus{outline:2px solid var(--o);outline-offset:1px;border-color:var(--o)}
+.error{color:#ff8a80;min-height:20px;font-size:14px;margin:6px 0}
+#form button{width:100%;border:0;cursor:pointer}
+#form button:disabled{opacity:.7;cursor:wait}
 </style>
 </head>
 <body>
@@ -126,7 +134,7 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
     <div class="precio"><strong>USD 17</strong></div>
     <p class="usd">$27.000 en pesos con Mercado Pago. Después agendás el día y horario.</p>
     <div class="btns">
-      <a class="btn p" href="https://mpago.li/1aMpi34" target="_blank" rel="noopener">Quiero mi consulta diagnóstica →</a>
+      <a class="btn p" href="#empezar">Quiero mi consulta diagnóstica →</a>
       <a class="btn s" href="https://wa.me/5493512484059?text=Hola%20Dar%C3%ADo%2C%20tengo%20una%20consulta%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC." target="_blank" rel="noopener">Tengo dudas, hablemos</a>
     </div>
     <div class="seg"><span>Pago seguro con Mercado Pago</span><span>Por Google Meet</span><span>Te digo si la mentoría es para vos</span></div>
@@ -175,9 +183,17 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
     <span class="tag">CONSULTA DIAGNÓSTICA</span>
     <div class="precio"><strong>USD 17</strong></div>
     <p class="usd">$27.000 en pesos con Mercado Pago.</p>
-    <div class="btns">
-      <a class="btn p" href="https://mpago.li/1aMpi34" target="_blank" rel="noopener">Quiero mi consulta diagnóstica →</a>
-    </div>
+    <form id="form" novalidate>
+      <div class="campos">
+        <label>NOMBRE<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
+        <label>APELLIDO<input name="apellido" autocomplete="family-name" required maxlength="60"></label>
+        <label>EMAIL<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label>TELÉFONO (CON CÓDIGO DE ÁREA)<input name="telefono" type="tel" autocomplete="tel" required maxlength="40"></label>
+        <label class="ancho">NOMBRE DE TU CONSULTORIO O SU INSTAGRAM<input name="empresa" required maxlength="100"></label>
+      </div>
+      <p class="error" id="error"></p>
+      <button class="btn p" type="submit" id="btn">Pagar mi consulta diagnóstica →</button>
+    </form>
     <p class="ya">¿Ya pagaste? <a href="https://calendar.app.google/QhhJYFe1vbXv7s269" target="_blank" rel="noopener"><b>Agendá tu consulta →</b></a></p>
   </div>
 </div></section>
@@ -211,6 +227,35 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
   ];
   document.getElementById('faq').innerHTML = faq.map(([q, a]) =>
     `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+<script>
+{
+  const SCRIPT_URL = '';  // dirección del sistema de la consulta diagnóstica (Apps Script)
+  const LINK_MP_RESPALDO = 'https://mpago.li/1aMpi34';
+  const form = document.getElementById('form'), err = document.getElementById('error'), btn = document.getElementById('btn');
+  if (/error=pago/.test(location.search)) err.textContent = 'El pago no se completó. Podés intentarlo de nuevo.';
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const d = {};
+    new FormData(form).forEach((v, k) => { d[k] = String(v).trim(); });
+    if (!d.nombre || !d.apellido || !d.telefono || !d.empresa) { err.textContent = 'Completá todos los datos.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { err.textContent = 'Revisá el email: ahí te llega la bienvenida.'; return; }
+    err.textContent = '';
+    if (!SCRIPT_URL) { location.href = LINK_MP_RESPALDO; return; }
+    btn.disabled = true; btn.textContent = 'Abriendo Mercado Pago…';
+    d.action = 'diag_crear';
+    fetch(SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d)})
+      .then(r => r.json())
+      .then(j => {
+        if (j.ok && /^https:\/\/(www\.)?mercadopago\.com(\.ar)?\//.test(j.url)) { location.href = j.url; return; }
+        throw new Error(j.error);
+      })
+      .catch(() => {
+        err.textContent = 'No pudimos abrir el pago. Probá de nuevo en unos minutos.';
+        btn.disabled = false; btn.textContent = 'Pagar mi consulta diagnóstica →';
+      });
+  });
 }
 </script>
 </body>
