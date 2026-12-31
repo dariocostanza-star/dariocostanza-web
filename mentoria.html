@@ -79,7 +79,8 @@ details p{margin-top:10px}
 .wa{background:var(--o);color:var(--n);text-align:center}
 .wa h2{color:var(--n)}
 .wa .btn{background:var(--n);color:#fff;margin-top:24px}
-footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;padding:28px 18px 96px}
+.sello{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:#cfcfcf;font-size:13px;font-weight:600;line-height:1.4}.sello svg{flex:none;color:#1FB955}.priv{margin:12px 0 0;color:#9a9a9a;font-size:13px;line-height:1.5}
+footer{line-height:1.8;background:var(--n);color:var(--s);font-size:13px;text-align:center;padding:28px 18px 96px}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;background:var(--n);border-top:1px solid #2a2a2a;padding:10px 14px;align-items:center;justify-content:space-between;gap:12px}
 .barra span{font-weight:800;color:#fff}
 .barra small{display:block;color:var(--s);font-weight:400;font-size:12px}
@@ -155,6 +156,7 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
     </div>
     <p class="oferta">Solo por 21 días, hasta el 21 de enero. Después, precio normal.</p>
     <p class="usd">$27.000 en pesos con Mercado Pago. Después agendás el día y horario.</p>
+    <p class="sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago protegido por Mercado Pago. Tus datos de tarjeta nunca pasan por esta web.</span></p>
     <div class="seg"><span>Pago seguro con Mercado Pago</span><span>Por Google Meet</span><span>Te digo si la mentoría es para vos</span></div>
   </div>
   <div>
@@ -211,6 +213,7 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
     <div class="btns"><button class="btn p pagar" type="button" data-form><small>PRECIO PROMOCIONAL</small>PAGÁ ACÁ USD 17 →</button></div>
     <p class="oferta">Solo por 21 días, hasta el 21 de enero. Después, precio normal.</p>
     <p class="usd">$27.000 en pesos con Mercado Pago.</p>
+    <p class="sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago protegido por Mercado Pago. Tus datos de tarjeta nunca pasan por esta web.</span></p>
   </div>
 </div></section>
 
@@ -226,7 +229,7 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
   <a class="btn" href="mailto:dario.costanza@gmail.com?subject=Dudas%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC" style="margin-left:8px">Escribime por mail</a>
 </div></section>
 
-<footer>Od. Darío Daniel Costanza · M.P. 9231 · CODA Odontología · <a href="./">dariocostanza.com</a></footer>
+<footer>Od. Darío Daniel Costanza · M.P. 9231 · CODA Odontología · <a href="./">dariocostanza.com</a><br>Av. Cordillera 3676, Córdoba · WhatsApp <a href="https://wa.me/5493512484059" target="_blank" rel="noopener">+54 9 351 248-4059</a> · <a href="politica-de-privacidad.html">Política de privacidad</a> · Sitio seguro (HTTPS)</footer>
 
 <div class="barra">
   <span>USD 17 · $27.000<small>Consulta diagnóstica</small></span>
@@ -259,6 +262,8 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
       </div>
       <p class="error" id="error"></p>
       <button class="btn p" type="submit" id="btn">Pagar mi consulta diagnóstica →</button>
+      <p class="sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago protegido por Mercado Pago</span></p>
+      <p class="priv">Tus datos se usan solo para coordinar tu consulta y no se comparten con nadie. <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
     </form>
 </dialog>
 

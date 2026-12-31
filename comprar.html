@@ -36,7 +36,8 @@
   .nota{font-size:13px;color:var(--gris);line-height:1.5;margin:6px 0 0}
   .error{color:#ff8a80;font-size:14px;min-height:1em;margin:0}
   .ok{background:#13210f;border:1px solid #2e5a22;padding:18px;line-height:1.5}
-  footer{color:var(--gris);font-size:12px;text-align:center;padding:0 20px 30px}
+  .sello{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:#cfcfcf;font-size:13px;font-weight:600;line-height:1.4}.sello svg{flex:none;color:#1FB955}.priv{margin:12px 0 0;color:#9a9a9a;font-size:13px;line-height:1.5}
+  footer{line-height:1.8;color:var(--gris);font-size:12px;text-align:center;padding:0 20px 30px}
 </style>
 </head>
 <body>
@@ -65,11 +66,13 @@
         <button class="btn verde" type="submit" id="btn-mp">PAGAR $27.000 CON MERCADO PAGO</button>
         <div id="paypal"></div>
       </div>
+      <p class="sello"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago protegido por Mercado Pago. Tus datos de tarjeta nunca pasan por esta web.</span></p>
+      <p class="priv">Tus datos se usan solo para enviarte el ebook y no se comparten con nadie. <a href="politica-de-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
       <p class="nota">El pago se hace en Mercado Pago; tus datos de tarjeta nunca pasan por esta página. Si en unos minutos no ves el mail, revisá la carpeta de spam o escribime a <a href="mailto:dario.costanza@gmail.com">dario.costanza@gmail.com</a>.</p>
     </form>
   </section>
 </main>
-<footer>Od. Darío Daniel Costanza · M.P. 9231 · CODA Odontología</footer>
+<footer>Od. Darío Daniel Costanza · M.P. 9231 · CODA Odontología<br>Av. Cordillera 3676, Córdoba · WhatsApp <a href="https://wa.me/5493512484059" target="_blank" rel="noopener">+54 9 351 248-4059</a> · <a href="politica-de-privacidad.html">Política de privacidad</a> · Sitio seguro (HTTPS)</footer>
 
 <script>
 // ---- Configuración: se completa cuando el sistema está activado ----
