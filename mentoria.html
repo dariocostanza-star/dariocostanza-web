@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mentoría Método DC · Consulta diagnóstica · Darío Costanza</title>
-<meta name="claude:search" content="Página de la mentoría Método DC para odontólogos: qué es, cómo se trabaja en 3 meses, todo lo que incluye y su valor, y la consulta diagnóstica paga para empezar, con botón de Mercado Pago y link para agendar. Estilo oscuro grafito con dorado, tipo landing page de venta.">
+<meta name="claude:search" content="Página de la mentoría Método DC para odontólogos: qué es, cómo se trabaja en 3 meses, todo lo que incluye, y la consulta diagnóstica paga para empezar, con botón de Mercado Pago y link para agendar. Estilo oscuro grafito con dorado, tipo landing page de venta.">
 <meta name="description" content="Mentoría Método DC: tres meses de acompañamiento personalizado para odontólogos que quieren pasar de tener un consultorio a dirigir una empresa.">
 <meta property="og:title" content="Mentoría Método DC · Darío Costanza">
 <meta property="og:description" content="Tu clínica necesita dirección para crecer. Tres meses de acompañamiento para odontólogos.">
@@ -32,9 +32,10 @@ section{padding:clamp(64px,9vw,112px) 0}
 .lead{font-size:clamp(17px,1.5vw,19px);color:#d4d4d4;margin:20px 0 28px;max-width:560px}
 .tapa{display:flex;justify-content:center}
 .tapa img{width:100%;max-width:420px;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-.precio{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-.precio strong{font-size:clamp(40px,5vw,56px);color:#fff;line-height:1}
-.precio del{color:var(--s);font-size:20px}
+.precio{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:8px}
+.precio del{font-size:clamp(30px,3.6vw,40px);font-weight:800;color:#8c8c8c;line-height:1;text-decoration-thickness:4px;text-decoration-color:#e5483d}
+.precio strong{font-size:clamp(56px,7vw,80px);font-weight:800;color:var(--o);line-height:1}
+.oferta{display:inline-block;background:#e5483d;color:#fff;font-weight:800;font-size:14px;letter-spacing:.02em;padding:6px 12px;margin:2px 0 10px}
 .tag{display:inline-block;background:var(--o);color:var(--n);font-weight:800;font-size:13px;padding:5px 10px;margin-bottom:12px}
 .usd{color:var(--s);font-size:15px;margin-bottom:24px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -67,7 +68,8 @@ ul.si li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:2
 .pend b{color:#2a2a2a}
 .compra{background:var(--n);text-align:center}
 .compra .caja{max-width:640px;margin:0 auto;border:1px solid var(--l);background:var(--g);padding:clamp(28px,5vw,48px)}
-.compra .precio,.compra .btns,.compra .seg{justify-content:center}
+.compra .precio{align-items:center}
+.compra .btns,.compra .seg{justify-content:center}
 .compra ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:8px;color:#d4d4d4}
 details{border-bottom:1px solid #e3e3e3;padding:18px 0}
 summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--n);list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -116,13 +118,18 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
 .error{color:#ff8a80;min-height:20px;font-size:14px;margin:6px 0}
 #form button{width:100%;border:0;cursor:pointer}
 #form button:disabled{opacity:.7;cursor:wait}
+dialog#ventana{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--g);color:var(--t);border:1px solid var(--o);padding:clamp(22px,4vw,36px);box-sizing:border-box}
+dialog#ventana::backdrop{background:rgba(0,0,0,.75)}
+dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
+.cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.compra button.btn{border:0;cursor:pointer;font:inherit;font-weight:800}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="in">
   <a href="./">DARÍO COSTANZA</a>
-  <a class="cta" href="#empezar">Quiero mi diagnóstico</a>
+  <a class="cta" href="#empezar" data-form>Quiero mi diagnóstico</a>
 </div></header>
 
 <section class="hero"><div class="in">
@@ -131,10 +138,11 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
     <h1>Tu clínica necesita dirección <b>para crecer.</b></h1>
     <p class="lead">Tres meses de acompañamiento personalizado para odontólogos que quieren pasar de tener un consultorio a dirigir una empresa con agenda llena. Todo empieza con una consulta diagnóstica de tu consultorio.</p>
     <span class="tag">CONSULTA DIAGNÓSTICA</span>
-    <div class="precio"><strong>USD 17</strong></div>
+    <div class="precio"><del>USD 47</del><strong>USD 17</strong></div>
+    <p class="oferta">Solo por 21 días, hasta el 21 de enero. Después, precio normal.</p>
     <p class="usd">$27.000 en pesos con Mercado Pago. Después agendás el día y horario.</p>
     <div class="btns">
-      <a class="btn p" href="#empezar">Quiero mi consulta diagnóstica →</a>
+      <a class="btn p" href="#empezar" data-form>Quiero mi consulta diagnóstica →</a>
       <a class="btn s" href="https://wa.me/5493512484059?text=Hola%20Dar%C3%ADo%2C%20tengo%20una%20consulta%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC." target="_blank" rel="noopener">Tengo dudas, hablemos</a>
     </div>
     <div class="seg"><span>Pago seguro con Mercado Pago</span><span>Por Google Meet</span><span>Te digo si la mentoría es para vos</span></div>
@@ -160,7 +168,7 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
     <li><small>ENTREGABLES EN PDF</small><b>Todo el material para quedártelo</b>Guías y plantillas de cada etapa.</li>
     <li><small>CLASE GRUPAL</small><b>Preguntas y respuestas mensual</b>Un encuentro en grupo con otros colegas.</li>
   </ul>
-  <div class="total"><span style="color:#cfcfcf">Valor total de la mentoría</span><b>USD 2.700</b></div>
+  <div class="total"><span style="color:#cfcfcf">¿Y el valor de la mentoría?</span><b style="font-size:18px">Te lo cuento en la consulta diagnóstica.</b></div>
 </div></section>
 
 <section class="blanco"><div class="in">
@@ -181,19 +189,10 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
       <li>✓ Si la mentoría es para vos, accedés a un beneficio especial</li>
     </ul>
     <span class="tag">CONSULTA DIAGNÓSTICA</span>
-    <div class="precio"><strong>USD 17</strong></div>
+    <div class="precio"><del>USD 47</del><strong>USD 17</strong></div>
+    <p class="oferta">Solo por 21 días, hasta el 21 de enero. Después, precio normal.</p>
     <p class="usd">$27.000 en pesos con Mercado Pago.</p>
-    <form id="form" novalidate>
-      <div class="campos">
-        <label>NOMBRE<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
-        <label>APELLIDO<input name="apellido" autocomplete="family-name" required maxlength="60"></label>
-        <label>EMAIL<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-        <label>TELÉFONO (CON CÓDIGO DE ÁREA)<input name="telefono" type="tel" autocomplete="tel" required maxlength="40"></label>
-        <label class="ancho">NOMBRE DE TU CONSULTORIO O SU INSTAGRAM<input name="empresa" required maxlength="100"></label>
-      </div>
-      <p class="error" id="error"></p>
-      <button class="btn p" type="submit" id="btn">Pagar mi consulta diagnóstica →</button>
-    </form>
+    <div class="btns"><button class="btn p" type="button" data-form>Quiero mi consulta diagnóstica →</button></div>
     <p class="ya">¿Ya pagaste? <a href="https://calendar.app.google/QhhJYFe1vbXv7s269" target="_blank" rel="noopener"><b>Agendá tu consulta →</b></a></p>
   </div>
 </div></section>
@@ -213,7 +212,7 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
 
 <div class="barra">
   <span>USD 17 · $27.000<small>Consulta diagnóstica</small></span>
-  <a class="btn p" href="#empezar">Empezar</a>
+  <a class="btn p" href="#empezar" data-form>Empezar</a>
 </div>
 
 <script>
@@ -229,12 +228,34 @@ footer{background:var(--n);color:var(--s);font-size:13px;text-align:center;paddi
     `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
 </script>
+<dialog id="ventana" aria-labelledby="vtit">
+  <button class="cerrar" type="button" aria-label="Cerrar" data-cerrar>✕</button>
+  <h2 id="vtit">Tu consulta diagnóstica</h2>
+  <p class="usd" style="margin:6px 0 4px">Completá tus datos y pasás a pagar USD 17 ($27.000) con Mercado Pago.</p>
+<form id="form" novalidate>
+      <div class="campos">
+        <label>NOMBRE<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
+        <label>APELLIDO<input name="apellido" autocomplete="family-name" required maxlength="60"></label>
+        <label>EMAIL<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label>TELÉFONO (CON CÓDIGO DE ÁREA)<input name="telefono" type="tel" autocomplete="tel" required maxlength="40"></label>
+        <label class="ancho">NOMBRE DE TU CONSULTORIO O SU INSTAGRAM<input name="empresa" required maxlength="100"></label>
+      </div>
+      <p class="error" id="error"></p>
+      <button class="btn p" type="submit" id="btn">Pagar mi consulta diagnóstica →</button>
+    </form>
+</dialog>
+
 <script>
 {
   const SCRIPT_URL = '';  // dirección del sistema de la consulta diagnóstica (Apps Script)
   const LINK_MP_RESPALDO = 'https://mpago.li/1aMpi34';
   const form = document.getElementById('form'), err = document.getElementById('error'), btn = document.getElementById('btn');
-  if (/error=pago/.test(location.search)) err.textContent = 'El pago no se completó. Podés intentarlo de nuevo.';
+  const ventana = document.getElementById('ventana');
+  const abrir = () => { if (ventana.showModal) ventana.showModal(); else ventana.setAttribute('open', ''); };
+  document.querySelectorAll('[data-form]').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); abrir(); }));
+  ventana.querySelector('[data-cerrar]').addEventListener('click', () => ventana.close ? ventana.close() : ventana.removeAttribute('open'));
+  ventana.addEventListener('click', ev => { if (ev.target === ventana) ventana.close(); });
+  if (/error=pago/.test(location.search)) { err.textContent = 'El pago no se completó. Podés intentarlo de nuevo.'; abrir(); }
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     const d = {};
