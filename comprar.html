@@ -27,6 +27,12 @@
   .pagos{display:grid;gap:12px;margin-top:10px}
   .btn{background:var(--oro);color:var(--negro);border:0;font-weight:800;font-size:15px;letter-spacing:.08em;padding:18px;cursor:pointer;border-radius:2px;width:100%}
   .btn[disabled]{opacity:.6;cursor:wait}
+  .btn.verde{background:#1FB955;color:#fff;font-size:17px;padding:22px;animation:dcLatido 1.6s ease-in-out infinite}
+  .btn.verde:hover{background:#17A049}
+  .flota{animation:dcFlota 4s ease-in-out infinite}
+  @keyframes dcLatido{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(31,185,85,.6)}50%{transform:scale(1.04);box-shadow:0 0 0 14px rgba(31,185,85,0)}}
+  @keyframes dcFlota{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+  @media(prefers-reduced-motion:reduce){.btn.verde,.flota{animation:none}}
   .nota{font-size:13px;color:var(--gris);line-height:1.5;margin:6px 0 0}
   .error{color:#ff8a80;font-size:14px;min-height:1em;margin:0}
   .ok{background:#13210f;border:1px solid #2e5a22;padding:18px;line-height:1.5}
@@ -36,7 +42,7 @@
 <body>
 <a class="volver" href="ebook.html">← Volver a la web</a>
 <main class="wrap">
-  <div class="tapa"><img src="media/tapa-ebook.png" alt="Tapa del ebook Ricamente Odontólogo"></div>
+  <div class="tapa"><img class="flota" src="media/tapa-ebook.png" alt="Tapa del ebook Ricamente Odontólogo"></div>
   <section>
     <h1>RICAMENTE ODONTÓLOGO</h1>
     <p class="sub">Ebook completo + guía con más de 40 ejercicios prácticos. Te llegan los dos archivos por mail apenas se aprueba el pago.</p>
@@ -56,7 +62,7 @@
       <datalist id="paises"><option>Argentina</option><option>Uruguay</option><option>Chile</option><option>Paraguay</option><option>Bolivia</option><option>Perú</option><option>Ecuador</option><option>Colombia</option><option>Venezuela</option><option>México</option><option>España</option><option>Estados Unidos</option></datalist>
       <p class="error" id="error"></p>
       <div class="pagos">
-        <button class="btn" type="submit" id="btn-mp">PAGAR $27.000 CON MERCADO PAGO</button>
+        <button class="btn verde" type="submit" id="btn-mp">PAGAR $27.000 CON MERCADO PAGO</button>
         <div id="paypal"></div>
       </div>
       <p class="nota">El pago se hace en Mercado Pago; tus datos de tarjeta nunca pasan por esta página. Si en unos minutos no ves el mail, revisá la carpeta de spam o escribime a <a href="mailto:dario.costanza@gmail.com">dario.costanza@gmail.com</a>.</p>
