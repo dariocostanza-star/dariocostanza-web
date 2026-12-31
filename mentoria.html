@@ -127,6 +127,11 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
 .vid{position:relative;width:min(100%,360px);aspect-ratio:9/16;margin:0 auto;border:2px solid var(--o);background:#000;overflow:hidden}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vid span{position:absolute;top:12px;left:12px;background:var(--o);color:var(--n);font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 9px;pointer-events:none}
+.pagar{flex-direction:column;gap:2px;font-size:clamp(20px,2.6vw,26px);padding:18px 34px;min-height:76px;line-height:1.1;animation:dcLatido 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(242,175,13,.6)}
+.pagar small{font-size:12px;letter-spacing:.18em;font-weight:800;opacity:.8}
+.latir{animation:dcLatido 1.6s ease-in-out infinite}
+@keyframes dcLatido{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,175,13,.55)}50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(242,175,13,0)}}
+@media (prefers-reduced-motion:reduce){.pagar,.latir{animation:none}}
 </style>
 </head>
 <body>
@@ -146,8 +151,9 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
     <p class="oferta">Solo por 21 días, hasta el 21 de enero. Después, precio normal.</p>
     <p class="usd">$27.000 en pesos con Mercado Pago. Después agendás el día y horario.</p>
     <div class="btns">
-      <a class="btn p" href="#empezar" data-form>Quiero mi consulta diagnóstica →</a>
-      <a class="btn s" href="https://wa.me/5493512484059?text=Hola%20Dar%C3%ADo%2C%20tengo%20una%20consulta%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC." target="_blank" rel="noopener">Tengo dudas, hablemos</a>
+      <a class="btn p pagar" href="#empezar" data-form><small>PRECIO PROMOCIONAL</small>PAGÁ ACÁ USD 17 →</a>
+      <a class="btn s" href="https://wa.me/5493512484059?text=Hola%20Dar%C3%ADo%2C%20tengo%20dudas%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC." target="_blank" rel="noopener">Tengo dudas: WhatsApp</a>
+      <a class="btn s" href="mailto:dario.costanza@gmail.com?subject=Dudas%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC">Tengo dudas: mail</a>
     </div>
     <div class="seg"><span>Pago seguro con Mercado Pago</span><span>Por Google Meet</span><span>Te digo si la mentoría es para vos</span></div>
   </div>
@@ -204,7 +210,7 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
     <div class="precio"><del>USD 47</del><strong>USD 17</strong></div>
     <p class="oferta">Solo por 21 días, hasta el 21 de enero. Después, precio normal.</p>
     <p class="usd">$27.000 en pesos con Mercado Pago.</p>
-    <div class="btns"><button class="btn p" type="button" data-form>Quiero mi consulta diagnóstica →</button></div>
+    <div class="btns"><button class="btn p pagar" type="button" data-form><small>PRECIO PROMOCIONAL</small>PAGÁ ACÁ USD 17 →</button></div>
     <p class="ya">¿Ya pagaste? <a href="https://calendar.app.google/QhhJYFe1vbXv7s269" target="_blank" rel="noopener"><b>Agendá tu consulta →</b></a></p>
   </div>
 </div></section>
@@ -218,13 +224,14 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
   <h2>¿Querés charlarlo antes?</h2>
   <p style="margin-top:12px;font-size:17px">Escribime y te respondo yo.</p>
   <a class="btn" href="https://wa.me/5493512484059?text=Hola%20Dar%C3%ADo%2C%20tengo%20una%20consulta%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+  <a class="btn" href="mailto:dario.costanza@gmail.com?subject=Dudas%20sobre%20la%20mentor%C3%ADa%20M%C3%A9todo%20DC" style="margin-left:8px">Escribime por mail</a>
 </div></section>
 
 <footer>Od. Darío Daniel Costanza · M.P. 9231 · CODA Odontología · <a href="./">dariocostanza.com</a></footer>
 
 <div class="barra">
   <span>USD 17 · $27.000<small>Consulta diagnóstica</small></span>
-  <a class="btn p" href="#empezar" data-form>Empezar</a>
+  <a class="btn p latir" href="#empezar" data-form>Pagá acá</a>
 </div>
 
 <script>
@@ -248,9 +255,9 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
       <div class="campos">
         <label>NOMBRE<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
         <label>APELLIDO<input name="apellido" autocomplete="family-name" required maxlength="60"></label>
-        <label>EMAIL<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-        <label>TELÉFONO (CON CÓDIGO DE ÁREA)<input name="telefono" type="tel" autocomplete="tel" required maxlength="40"></label>
-        <label class="ancho">NOMBRE DE TU CONSULTORIO O SU INSTAGRAM<input name="empresa" required maxlength="100"></label>
+        <label class="ancho">EMAIL<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label>ESPECIALIDAD<input name="especialidad" required maxlength="80" placeholder="Ej: odontología general"></label>
+        <label>INSTAGRAM<input name="instagram" required maxlength="80" placeholder="@tuconsultorio"></label>
       </div>
       <p class="error" id="error"></p>
       <button class="btn p" type="submit" id="btn">Pagar mi consulta diagnóstica →</button>
@@ -272,7 +279,7 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
     ev.preventDefault();
     const d = {};
     new FormData(form).forEach((v, k) => { d[k] = String(v).trim(); });
-    if (!d.nombre || !d.apellido || !d.telefono || !d.empresa) { err.textContent = 'Completá todos los datos.'; return; }
+    if (!d.nombre || !d.apellido || !d.especialidad || !d.instagram) { err.textContent = 'Completá todos los datos.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { err.textContent = 'Revisá el email: ahí te llega la bienvenida.'; return; }
     err.textContent = '';
     if (!SCRIPT_URL) { location.href = LINK_MP_RESPALDO; return; }
