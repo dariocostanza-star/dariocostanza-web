@@ -123,6 +123,10 @@ dialog#ventana::backdrop{background:rgba(0,0,0,.75)}
 dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
 .cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}
 .compra button.btn{border:0;cursor:pointer;font:inherit;font-weight:800}
+.video{text-align:center;padding-bottom:0}
+.vid{position:relative;width:min(100%,360px);aspect-ratio:9/16;margin:0 auto;border:2px solid var(--o);background:#000;overflow:hidden}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid span{position:absolute;top:12px;left:12px;background:var(--o);color:var(--n);font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 9px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -155,6 +159,14 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
       <li><b>Diagnosticamos tu consultorio</b>Evaluamos a fondo tus números y a dónde querés llegar.</li>
       <li><b>Te digo si la mentoría es para vos</b>Y si lo es, accedés a un beneficio especial para entrar a Método DC.</li>
     </ol>
+  </div>
+</div></section>
+
+<section class="video"><div class="in">
+  <p class="kick">Mirá de qué se trata</p>
+  <div class="vid">
+    <video src="media/mentoria-palabras.mp4" poster="media/mentoria-palabras-poster.jpg" autoplay muted loop controls playsinline preload="metadata" aria-label="Video sobre la mentoría Método DC"></video>
+    <span>ACTIVÁ EL SONIDO</span>
   </div>
 </div></section>
 
