@@ -127,10 +127,12 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
 .vid{position:relative;width:min(100%,360px);aspect-ratio:9/16;margin:0 auto;border:2px solid var(--o);background:#000;overflow:hidden}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vid span{position:absolute;top:12px;left:12px;background:var(--o);color:var(--n);font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 9px;pointer-events:none}
-.pagar{flex-direction:column;gap:2px;font-size:clamp(20px,2.6vw,26px);padding:18px 34px;min-height:76px;line-height:1.1;animation:dcLatido 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(242,175,13,.6)}
+.pagar{background:#1FB955!important;color:#fff!important;flex-direction:column;gap:2px;font-size:clamp(20px,2.6vw,26px);padding:18px 34px;min-height:76px;line-height:1.1;animation:dcLatido 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(31,185,85,.6)}
 .pagar small{font-size:12px;letter-spacing:.18em;font-weight:800;opacity:.8}
-.latir{animation:dcLatido 1.6s ease-in-out infinite}
-@keyframes dcLatido{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,175,13,.55)}50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(242,175,13,0)}}
+.latir{background:#1FB955!important;color:#fff!important;animation:dcLatido 1.6s ease-in-out infinite}
+@keyframes dcLatido{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(31,185,85,.6)}50%{transform:scale(1.05);box-shadow:0 0 0 14px rgba(31,185,85,0)}}
+.pagar:hover,.latir:hover{background:#17a049!important}
+#form button{background:#1FB955!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){.pagar,.latir{animation:none}}
 </style>
 </head>
