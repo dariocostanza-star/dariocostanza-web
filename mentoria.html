@@ -255,10 +255,9 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
   <p class="usd" style="margin:6px 0 4px">Completá tus datos y pasás a pagar USD 17 ($27.000) con Mercado Pago.</p>
 <form id="form" novalidate>
       <div class="campos">
-        <label>NOMBRE<input name="nombre" autocomplete="given-name" required maxlength="60"></label>
-        <label>APELLIDO<input name="apellido" autocomplete="family-name" required maxlength="60"></label>
+        <label class="ancho">NOMBRE COMPLETO<input name="nombre" autocomplete="name" required maxlength="100"></label>
         <label class="ancho">EMAIL<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-        <label>ESPECIALIDAD<input name="especialidad" required maxlength="80" placeholder="Ej: odontología general"></label>
+        <label>WHATSAPP<input name="whatsapp" type="tel" autocomplete="tel" required maxlength="40" placeholder="Con código de área"></label>
         <label>INSTAGRAM<input name="instagram" required maxlength="80" placeholder="@tuconsultorio"></label>
       </div>
       <p class="error" id="error"></p>
@@ -281,7 +280,7 @@ dialog#ventana h2{font-size:clamp(24px,3vw,30px);padding-right:36px}
     ev.preventDefault();
     const d = {};
     new FormData(form).forEach((v, k) => { d[k] = String(v).trim(); });
-    if (!d.nombre || !d.apellido || !d.especialidad || !d.instagram) { err.textContent = 'Completá todos los datos.'; return; }
+    if (!d.nombre || !d.whatsapp || !d.instagram) { err.textContent = 'Completá todos los datos.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { err.textContent = 'Revisá el email: ahí te llega la bienvenida.'; return; }
     err.textContent = '';
     if (!SCRIPT_URL) { location.href = LINK_MP_RESPALDO; return; }
