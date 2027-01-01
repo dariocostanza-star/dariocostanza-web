@@ -32,3 +32,5 @@ summary::after{color:#F2AF0D!important}
 input{border-radius:10px}
 .mes small,.vid span,.kick{letter-spacing:.03em!important}
 label{letter-spacing:.02em}
+.inc li,.total,.nums div,.autor .caja{border-radius:18px}
+summary{font-weight:850}
