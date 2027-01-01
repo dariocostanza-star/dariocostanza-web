@@ -34,3 +34,5 @@ input{border-radius:10px}
 label{letter-spacing:.02em}
 .inc li,.total,.nums div,.autor .caja{border-radius:18px}
 summary{font-weight:850}
+@keyframes dcLibro{0%,100%{transform:perspective(900px) translateY(0) rotateY(-9deg) rotateZ(-1deg)}50%{transform:perspective(900px) translateY(-18px) rotateY(9deg) rotateZ(1deg)}}
+.flota{animation:dcLibro 5s ease-in-out infinite!important}
