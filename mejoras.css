@@ -49,3 +49,5 @@ header[data-chico] {box-shadow:0 8px 30px rgba(0,0,0,.5)}
   [data-st]{opacity:1!important;transform:none!important;transition:none!important}
   [data-tilt-in],[data-px]{transform:none!important}
 }
+/* Botones de compra en verde (pedido de Darío) */
+a[style*="background:#1FB955"]:hover{box-shadow:0 10px 30px rgba(31,185,85,.4)!important}

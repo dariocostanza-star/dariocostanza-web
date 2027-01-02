@@ -1,10 +1,35 @@
 /* Movimiento: entrada escalonada, movimiento al bajar, portada 3D, microinteracciones */
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Videos: arrancan solos (sin sonido) al entrar en pantalla, también en iPhone
+  function prepVideo(v){
+    if(v.__dc) return; v.__dc=1;
+    v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    v.playsInline=true; v.loop=true; v.autoplay=true;
+    if(v.getAttribute('preload')==='metadata') v.setAttribute('preload','auto');
+    v.addEventListener('volumechange',function(){ if(!v.muted) v.__sonido=1; });
+    if(vio) vio.observe(v); else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  var vio='IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ var v=e.target;
+      if(e.isIntersecting){ if(!v.__sonido) v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+      else if(!v.paused) v.pause();
+    });
+  },{threshold:0.25}) : null;
+  function todosVideos(){ document.querySelectorAll('video').forEach(prepVideo); }
+  function arrancar(){
+    todosVideos();
+    if('MutationObserver' in window) new MutationObserver(todosVideos).observe(document.body,{childList:true,subtree:true});
+    // iPhone en ahorro de batería: arrancan con el primer toque
+    var uno=function(){ document.querySelectorAll('video').forEach(function(v){ var r=v.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }); };
+    addEventListener('touchstart',uno,{passive:true,once:true}); addEventListener('scroll',uno,{passive:true,once:true});
+  }
   function listo(fn){
     var n=0;(function esperar(){ if(document.querySelector('main')||document.querySelector('section')||n>100) fn(); else {n++; setTimeout(esperar,60);} })();
   }
   listo(function(){
+    try{ arrancar(); }catch(e){}
     // Barra de progreso
     var bar=document.createElement('div'); bar.id='dc-progreso'; document.body.appendChild(bar);
     var header=document.querySelector('header');
